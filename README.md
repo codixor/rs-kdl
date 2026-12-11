@@ -2,13 +2,13 @@
 
 A KDL v2 reader and writer for Rust. Use `Reader` to process events as they
 arrive or collect them into a `Document` to inspect and edit nodes.
-Version 0.3.0 requires Rust 1.100 or newer.
-[crates.io](https://crates.io/crates/rs-kdl/0.3.0) · [API reference](https://docs.rs/rs-kdl/0.3.0/rs_kdl/)
+Version 0.4.0 requires Rust 1.100 or newer.
+[crates.io](https://crates.io/crates/rs-kdl/0.4.0) · [API reference](https://docs.rs/rs-kdl/0.4.0/rs_kdl/)
 
 ## Quick start
 
 ```sh
-cargo add rs-kdl@0.3.0
+cargo add rs-kdl@0.4.0
 ```
 
 ```rust
@@ -26,15 +26,15 @@ fn main() {
 The default build enables `std` and all three adapters. Use `InteropDocument`
 for a value shared across formats and `Document` for a KDL node tree.
 
-| Feature | Dependency in rs-kdl 0.3.0 | Text entry point |
+| Feature | Dependency in rs-kdl 0.4.0 | Text entry point |
 | --- | --- | --- |
-| `json-interop` | `rs-json` 0.4.1 (0.4 series) | `InteropDocument::from_json_str` |
+| `json-interop` | `rs-json` 0.6.1 (0.6 series) | `InteropDocument::from_json_str` |
 | `toml-interop` | `rs-toml` 0.4.1 (0.4 series) | `InteropDocument::from_toml_str` |
 | `yaml-interop` | `rs-yaml` 0.6.0 (0.6 series) | `InteropDocument::from_yaml_str` |
 
-For KDL plus JSON only, use `cargo add rs-kdl@0.3.0 --no-default-features --features json-interop`.
-The borrowed `from_json_item` API accepts an `rs-json` 0.4 value. Applications
-using `rs-json` 0.5 can pass JSON text to `from_json_str` across that version boundary.
+For KDL plus JSON only, use `cargo add rs-kdl@0.4.0 --no-default-features --features json-interop`.
+The borrowed `from_json_item` API accepts an `rs-json` 0.6 value. Applications
+using another `rs-json` series can pass JSON text to `from_json_str` across that version boundary.
 
 The YAML adapter accepts string map keys and rejects aliases and explicit tags. TOML text output requires a table root and rejects null values.
 
