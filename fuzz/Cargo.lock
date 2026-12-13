@@ -123,7 +123,7 @@ checksum = "21b298a077223c19e5e24bb8389966c8a8a593415e3cc73fbcd9756ac745637a"
 
 [[package]]
 name = "rs-kdl"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "rs-format",
  "smol_str",
