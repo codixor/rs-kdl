@@ -72,13 +72,12 @@ impl SmolStrBuilder2 {
         self.reserve(len);
         match self {
             SmolStrBuilder2::Inline { size, buffer } => {
-                // preserves utf-8: writes one codepoint (encoded)
-                debug_assert_eq!(
-                    c.encode_utf8(&mut buffer[*size..]).len(),
-                    len,
-                    "utf8 horrors"
-                );
-                *size += len;
+                // preserves utf-8: writes one codepoint (encoded). The write must stay
+                // outside any `debug_assert!`: release builds drop those, which left the
+                // inline buffer zeroed (every short name and string read as NULs).
+                let written = c.encode_utf8(&mut buffer[*size..]).len();
+                debug_assert_eq!(written, len, "utf8 horrors");
+                *size += written;
             }
             SmolStrBuilder2::Heap(text) => text.push(c),
         }
@@ -160,5 +159,27 @@ impl SmolStrBuilder2 {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SmolStrBuilder2;
+
+    /// Runs in `cargo test --release` too: pushed characters must reach the inline buffer
+    /// with debug assertions off.
+    #[test]
+    fn push_writes_inline_and_heap_text() {
+        let mut short = SmolStrBuilder2::new();
+        for c in "play é".chars() {
+            short.push(c);
+        }
+        assert_eq!(short.finish().as_str(), "play é");
+        let long_text = "a longer name that no longer fits inline ✓";
+        let mut long = SmolStrBuilder2::new();
+        for c in long_text.chars() {
+            long.push(c);
+        }
+        assert_eq!(long.finish().as_str(), long_text);
     }
 }
